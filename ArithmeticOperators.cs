@@ -1,23 +1,9 @@
-using System;
-namespace OperatorsArithmetic
-{
-   class Program 
-   { 
-      static void Main(string[] args) 
-      { 
-         int number1 = 58;
-         int number2 = 12;
-         int result;
+int a = 58;
+int b = 12;
 
-         result = number1 + number2;
-         Console.WriteLine("1.işlemin sonucu result :{0}",result); //Toplama işlemi sonucu
-         result = number1 - number2;
-         Console.WriteLine("2.işlemin sonucu result :{0}",result); //Çıkarma işlemi sonucu
-         result = number1 * number2;
-         Console.WriteLine("3.işlemin sonucu result :{0}",result); //Çarpma işlemi sonucu
-         result = number1 / number2;
-         Console.WriteLine("4.işlemin sonucu result :{0}",result); //Bölme işlemi sonucu
-       
-      }
-   }
-}
+Console.WriteLine($"{a} + {b} = {a + b}");
+Console.WriteLine($"{a} - {b} = {a - b}");
+Console.WriteLine($"{a} * {b} = {a * b}");
+Console.WriteLine($"{a} / {b} = {a / b}"); // 4, because dividing integers drops the fraction.
+Console.WriteLine($"{a} % {b} = {a % b}"); // 10, the remainder.
+Console.WriteLine($"{a} / {b} = {(double)a / b:F2}");

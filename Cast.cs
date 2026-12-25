@@ -1,16 +1,22 @@
-using System.IO;
-using System;
+double exact = 19.93;
 
+// A cast to int drops the fraction. It does not round.
+Console.WriteLine((int)exact); // 19
+Console.WriteLine((int)Math.Round(exact)); // 20
 
-class Program
+// `checked` throws when the value does not fit, instead of giving a wrong number.
+long large = 3_000_000_000;
+try
 {
-    static void Main(string[] args)
-    {
-       double value_double=19.03; 
-       int value_int;
-       
-       value_int=(int)value_double; //double dan int e cast işlemi yapıldı.
-       Console.WriteLine(value_int); //19
-       
-    }
+    Console.WriteLine(checked((int)large));
+}
+catch (OverflowException)
+{
+    Console.WriteLine($"{large} does not fit in an int.");
+}
+
+// Text needs parsing, not a cast.
+if (int.TryParse("1903", out int year))
+{
+    Console.WriteLine(year + 1); // 1904
 }
