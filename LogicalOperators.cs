@@ -1,25 +1,8 @@
-using System;
-namespace OperatorsLogical 
+// && is true when both sides are true, || when at least one side is, and ! turns the value around.
+foreach (bool a in new[] { false, true })
 {
-   class Program 
-   {
-      static void Main(string[] args) 
-      {
-         bool a = true; 
-         bool b = true;
-         
-         if (a && b)
-         {
-            Console.WriteLine("1.koşul doğrudur."); //Mantıksal VE operatörü olarak adlandırılır.
-			//Her iki işlenen sıfırdan farklıysa koşul koşulur.
-         }
-         
-        else if (a || b)
-         {
-            Console.WriteLine("2.koşul doğrudur."); //Mantıksal VEYA Operatör olarak adlandırılır.
-			//İki işlenenden herhangi biri sıfırdan farklıysa, durum geçerlidir.
-         }
-         
-      }
-   }
+    foreach (bool b in new[] { false, true })
+    {
+        Console.WriteLine($"a = {a,-5} b = {b,-5} a && b = {a && b,-5} a || b = {a || b,-5} !a = {!a}");
+    }
 }

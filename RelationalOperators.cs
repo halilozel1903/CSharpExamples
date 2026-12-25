@@ -1,28 +1,15 @@
-using System;
-class Program
+int a = 1903;
+int b = 1967;
+
+if (a == b)
 {
-   static void Main(string[] args)
-   {
-      int a = 1903;
-      int b = 1967;
-      
-      if (a == b)
-      {
-         Console.WriteLine("A eşittir B");
-      }
-     
-      else if (a < b)
-      {
-         Console.WriteLine("A B den küçüktür.");
-      }
-      
-      
-     else if (a > b)
-      {
-         Console.WriteLine("A B den büyüktür.");
-      }
-      
-      
-     
-   }
+    Console.WriteLine($"{a} is equal to {b}.");
+}
+else if (a < b)
+{
+    Console.WriteLine($"{a} is less than {b}.");
+}
+else
+{
+    Console.WriteLine($"{a} is greater than {b}.");
 }

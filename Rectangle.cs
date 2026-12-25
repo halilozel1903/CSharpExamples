@@ -1,34 +1,27 @@
-using System.IO;
-using System;
+var rectangle = new Rectangle(5.1, 4.2);
+Console.WriteLine($"{rectangle.Length} x {rectangle.Width} = {rectangle.Area:F2}"); // 21.42
 
-class Rectangle{
-    
-    double length;
-    double width;
-    
-    public void AcceptDetails(){
-        length=5.1;
-        width=4.2;
-    }
-    
-    public double GetArea(){
-        return length*width;
-    }
-    
-    public void Display(){
-        Console.WriteLine("Length:{0}",length);
-        Console.WriteLine("Width:{0}",width);
-        Console.WriteLine("Area:{0}",GetArea());
-    }
+try
+{
+    _ = new Rectangle(-1, 2);
+}
+catch (ArgumentOutOfRangeException error)
+{
+    Console.WriteLine($"Not a rectangle: {error.ParamName}");
 }
 
-class Program
+class Rectangle
 {
-    static void Main(string[] args)
+    public Rectangle(double length, double width)
     {
-        Rectangle rectangle=new Rectangle();
-        rectangle.AcceptDetails();
-        rectangle.Display();
-        Console.ReadLine();
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(length);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
+        Length = length;
+        Width = width;
     }
+
+    // Without a setter, a rectangle cannot change after it was made.
+    public double Length { get; }
+    public double Width { get; }
+    public double Area => Length * Width;
 }
