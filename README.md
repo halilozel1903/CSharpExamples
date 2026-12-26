@@ -16,6 +16,8 @@ Nine short programs that show the basics of C#. Each file is a complete program.
 | [CircleArea](CircleArea.cs) | Calculating with `Math.PI` |
 | [Rectangle](Rectangle.cs) | A class with a constructor and read-only properties |
 
+<img src="docs/screenshots/output.png" width="562" alt="Terminal with the output of dotnet run LogicalOperators.cs">
+
 ## Run
 
 You need the [.NET SDK](https://dotnet.microsoft.com/download) 10 or newer, which can run a single file without a project:
